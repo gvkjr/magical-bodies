@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Magical Bodies · When shall we gather?</title>
+<meta name="description" content="Mark the weekends you can make it. Takes a minute.">
+<meta name="theme-color" content="#fbf8f4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Magical Bodies · When shall we gather?">
+<meta property="og:description" content="Mark the weekends you can make it. Takes a minute.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>✦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf8f4;
+  --paper2:#f4eee8;
+  --card:rgba(255,255,255,.72);
+  --line:rgba(60,40,90,.11);
+  --line2:rgba(60,40,90,.2);
+  --text:#2c2340;
+  --muted:#7d7495;
+  --gold:#b98b3e;
+  --rose:#e0568f;
+  --violet:#7a52d8;
+  --cyan:#1fa79a;
+  --yes:#189e78;
+  --yesbg:#dcf5ea;
+  --maybe:#c78a12;
+  --maybebg:#fdf0d4;
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.55;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+/* ---------- ambient ---------- */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.75}
+.aurora{position:fixed;inset:-20vh -20vw;z-index:0;pointer-events:none;filter:blur(85px);opacity:.5}
+.blob{position:absolute;border-radius:50%;animation:drift 28s ease-in-out infinite}
+.b1{width:52vw;height:52vw;background:radial-gradient(circle at 30% 30%,#cdb8ff,transparent 64%);top:-10%;left:-8%}
+.b2{width:46vw;height:46vw;background:radial-gradient(circle at 60% 40%,#ffc2d9,transparent 64%);top:16%;right:-12%;animation-delay:-9s}
+.b3{width:46vw;height:46vw;background:radial-gradient(circle at 50% 60%,#b8ecdf,transparent 64%);bottom:-16%;left:20%;animation-delay:-16s}
+.b4{width:34vw;height:34vw;background:radial-gradient(circle at 50% 50%,#ffe3ae,transparent 64%);bottom:8%;right:10%;animation-delay:-22s}
+@keyframes drift{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  33%{transform:translate3d(4vw,-3vh,0) scale(1.12)}
+  66%{transform:translate3d(-3vw,4vh,0) scale(.94)}
+}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.28;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.5'/></svg>");
+  mix-blend-mode:multiply}
+
+.wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 20px 100px}
+
+/* ---------- hero ---------- */
+header{padding:72px 0 24px;text-align:center}
+.sigil{width:74px;height:74px;margin:0 auto 22px;display:block;animation:spin 48s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kicker{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 14px}
+h1{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-weight:300;font-size:clamp(48px,9vw,92px);line-height:.95;margin:0 0 6px;
+  background:linear-gradient(96deg,#3a2b5c 6%,var(--violet) 30%,var(--rose) 54%,var(--gold) 76%,#3a2b5c 98%);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 12s linear infinite
+}
+@keyframes shimmer{to{background-position:220% center}}
+.sub{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300;
+  font-size:clamp(18px,2.6vw,25px);color:var(--muted);margin:2px 0 20px}
+.rule{width:110px;height:1px;margin:0 auto 20px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.lede{max-width:530px;margin:0 auto;color:var(--muted);font-size:15px}
+.lede b{color:var(--text);font-weight:600}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:6px;justify-content:center;margin:32px auto 28px;
+  background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:999px;padding:6px;width:max-content;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 22px -12px rgba(60,40,90,.3)}
+.tab{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:500;
+  padding:10px 22px;border-radius:999px;cursor:pointer;transition:.25s;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.on{background:linear-gradient(135deg,var(--violet),var(--rose));color:#fff;box-shadow:0 8px 22px -8px rgba(122,82,216,.7)}
+.view{display:none;animation:fade .5s ease both}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  padding:24px;margin-bottom:18px;box-shadow:0 20px 50px -34px rgba(60,40,90,.55)
+}
+.card h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.hint{color:var(--muted);font-size:13px;margin:0}
+
+.namewrap{position:relative;margin-top:16px}
+.namewrap input{
+  width:100%;padding:16px 18px 16px 50px;font:inherit;font-size:16px;color:var(--text);
+  background:#fff;border:1px solid var(--line2);border-radius:14px;outline:0;transition:.25s
+}
+.namewrap input::placeholder{color:#a79fbc}
+.namewrap input:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(122,82,216,.14)}
+.namewrap svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);opacity:.55}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.lg{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);
+  background:#fff;border:1px solid var(--line);padding:7px 13px;border-radius:999px}
+.sw{width:11px;height:11px;border-radius:4px;flex:none}
+.sw.y{background:var(--yes)}
+.sw.m{background:var(--maybe)}
+.sw.n{background:#ded7e8}
+
+/* ---------- month + weekend grid ---------- */
+.month{margin:38px 0 0}
+.mhead{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.mhead h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:31px;margin:0;white-space:nowrap}
+.mhead .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.mhead .cnt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px}
+.wk{background:rgba(255,255,255,.66);border:1px solid var(--line);border-radius:16px;padding:13px;
+  transition:.28s;position:relative;box-shadow:0 10px 26px -22px rgba(60,40,90,.55)}
+.wk:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 16px 32px -22px rgba(60,40,90,.6)}
+.wk.picked{border-color:rgba(24,158,120,.45);background:rgba(255,255,255,.9);
+  box-shadow:0 0 0 1px rgba(24,158,120,.14),0 16px 34px -24px rgba(24,158,120,.75)}
+.wklab{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.day{
+  border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 8px 10px;
+  cursor:pointer;text-align:center;transition:.2s;font:inherit;color:var(--text)
+}
+.day:hover{border-color:var(--violet);transform:translateY(-1px)}
+.day:active{transform:scale(.96)}
+.day .dow{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+.day .num{font-family:"Cormorant Garamond",serif;font-size:25px;line-height:1.12}
+.day .st{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);height:12px}
+.day[data-s="1"]{background:var(--yesbg);border-color:rgba(24,158,120,.55)}
+.day[data-s="1"] .st{color:var(--yes);font-weight:600}
+.day[data-s="1"] .num{color:#0d6d52}
+.day[data-s="2"]{background:var(--maybebg);border-color:rgba(199,138,18,.5)}
+.day[data-s="2"] .st{color:var(--maybe);font-weight:600}
+.day[data-s="2"] .num{color:#8a5f08}
+
+/* ---------- sticky dock ---------- */
+.dock{
+  position:sticky;bottom:16px;z-index:30;margin-top:34px;
+  background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:20px;
+  backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);
+  padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  box-shadow:0 22px 50px -26px rgba(60,40,90,.65)
+}
+.tally{flex:1;min-width:170px}
+.tally .t1{font-size:13px;font-weight:600}
+.tally .t2{font-size:11.5px;color:var(--muted)}
+.bar{height:5px;border-radius:99px;background:#eae4f0;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .45s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(90deg,var(--cyan),var(--yes))}
+.btn{
+  border:0;border-radius:13px;padding:13px 24px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;
+  background:linear-gradient(135deg,var(--violet),var(--rose));color:#fff;transition:.22s;
+  box-shadow:0 12px 26px -12px rgba(224,86,143,.85)
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 32px -12px rgba(224,86,143,.9)}
+.btn:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:#fff;border:1px solid var(--line2);color:var(--text);box-shadow:none;font-weight:500}
+.btn.ghost:hover{background:var(--paper2)}
+.btn.sm{padding:9px 16px;font-size:12.5px;border-radius:11px}
+
+/* ---------- modal ---------- */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(44,35,64,.34);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:20px}
+.scrim.on{display:flex;animation:fade .3s both}
+.modal{max-width:520px;width:100%;background:#fff;border:1px solid var(--line);border-radius:24px;
+  padding:30px;text-align:center;box-shadow:0 40px 90px -30px rgba(60,40,90,.6);
+  animation:pop .45s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
+.modal h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:33px;margin:14px 0 8px}
+.modal p{color:var(--muted);font-size:14px;margin:0 0 18px}
+.codebox{
+  background:var(--paper2);border:1px dashed var(--line2);border-radius:14px;padding:14px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#4a3b6b;
+  word-break:break-all;max-height:130px;overflow:auto;text-align:left;margin-bottom:16px;line-height:1.5
+}
+.mrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- results ---------- */
+textarea{
+  width:100%;min-height:130px;padding:15px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+  color:var(--text);background:#fff;border:1px solid var(--line2);border-radius:14px;outline:0;
+  resize:vertical;line-height:1.6;transition:.25s
+}
+textarea:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(122,82,216,.13)}
+.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 8px}
+.pod{position:relative;border-radius:20px;padding:22px 20px;background:rgba(255,255,255,.78);
+  border:1px solid var(--line);box-shadow:0 16px 40px -30px rgba(60,40,90,.6)}
+.pod.win{border-color:rgba(185,139,62,.5);
+  background:linear-gradient(160deg,#fff8ea,#fff);
+  box-shadow:0 0 0 1px rgba(185,139,62,.16),0 22px 46px -28px rgba(185,139,62,.75)}
+.pod .rank{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:600}
+.pod .dt{font-family:"Cormorant Garamond",serif;font-size:32px;line-height:1.1;margin-bottom:2px}
+.pod .dow{font-size:12px;color:var(--muted);margin-bottom:14px}
+.pod .score{font-size:13px;font-weight:600}
+.pod .who{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+.pod .who b{color:var(--rose);font-weight:600}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+.tscroll{overflow-x:auto;margin:0 -4px}
+th,td{padding:8px 9px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:600;
+   position:sticky;top:0;background:#fdfbf8}
+td.dcell{text-align:left;font-weight:600}
+td.dcell small{color:var(--muted);font-weight:400;display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+tr.best td{background:#fff7e8}
+.pip{display:inline-block;width:19px;height:19px;line-height:19px;border-radius:7px;font-size:11px;font-weight:600}
+.pip.y{background:var(--yesbg);color:#12805f;box-shadow:inset 0 0 0 1px rgba(24,158,120,.4)}
+.pip.m{background:var(--maybebg);color:#a06d09;box-shadow:inset 0 0 0 1px rgba(199,138,18,.35)}
+.pip.n{background:#f2eef7;color:#b3a9c6}
+.cscore{font-weight:600;font-family:"Cormorant Garamond",serif;font-size:19px}
+
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px}
+.pcard{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:18px;padding:18px;
+  transition:.28s;box-shadow:0 14px 34px -28px rgba(60,40,90,.6)}
+.pcard:hover{transform:translateY(-3px);border-color:var(--line2)}
+.pcard .nm{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.av{width:36px;height:36px;border-radius:12px;flex:none;display:grid;place-items:center;
+  font-family:"Cormorant Garamond",serif;font-size:17px;color:#fff;font-weight:600}
+.pcard .nm strong{font-size:14.5px;font-weight:600}
+.pcard .nm span{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.tk{font-size:12.5px;color:var(--muted);padding:7px 0 7px 16px;position:relative;line-height:1.5;
+  border-top:1px solid var(--line)}
+.tk:first-of-type{border-top:0}
+.tk::before{content:"";position:absolute;left:3px;top:14px;width:5px;height:5px;border-radius:50%;background:var(--violet)}
+.tk b{color:var(--text);font-weight:600}
+.tk.good::before{background:var(--yes)}
+.tk.warn::before{background:var(--maybe)}
+.tk.bad::before{background:var(--rose)}
+
+.empty{text-align:center;padding:46px 20px;color:var(--muted)}
+.empty .big{font-family:"Cormorant Garamond",serif;font-size:27px;color:var(--text);margin-bottom:6px}
+.sechead{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px}
+.sechead h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:27px;margin:0}
+.sechead .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+footer{text-align:center;color:#a79fbc;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;padding:44px 0 10px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);z-index:80;
+  background:linear-gradient(135deg,var(--violet),var(--rose));color:#fff;padding:12px 22px;border-radius:999px;
+  font-size:13px;font-weight:500;opacity:0;transition:.4s cubic-bezier(.2,1.1,.3,1);pointer-events:none;
+  box-shadow:0 18px 36px -14px rgba(224,86,143,.8)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px){
+  header{padding:50px 0 18px}
+  .wgrid{grid-template-columns:1fr 1fr}
+  .card{padding:18px}
+  .tab{padding:9px 15px;font-size:12.5px}
+  .dock{flex-direction:column;align-items:stretch}
+  .dock .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<div class="grain"></div>
+
+<div class="wrap">
+  <header>
+    <svg class="sigil" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="34" stroke="url(#g1)" stroke-width="1.2"/>
+      <circle cx="50" cy="50" r="46" stroke="url(#g1)" stroke-width=".8" stroke-dasharray="2 7"/>
+      <path d="M50 12 L82 68 L18 68 Z" stroke="url(#g1)" stroke-width="1.2"/>
+      <path d="M50 88 L18 32 L82 32 Z" stroke="url(#g2)" stroke-width="1.2"/>
+      <circle cx="50" cy="50" r="6" fill="url(#g2)"/>
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="100" y2="100">
+          <stop stop-color="#b98b3e"/><stop offset="1" stop-color="#e0568f"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="100" y1="0" x2="0" y2="100">
+          <stop stop-color="#1fa79a"/><stop offset="1" stop-color="#7a52d8"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <p class="kicker">The Forum Convenes</p>
+    <h1>Magical Bodies</h1>
+    <p class="sub">Choose the weekends that call to you</p>
+    <div class="rule"></div>
+    <p class="lede">Every Saturday and Sunday from <b>5 September</b> to <b>27 December 2026</b>. Tap a day once for <b>yes</b>, twice for <b>maybe</b>, a third time to clear it.</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab on" data-v="poll">Cast your availability</button>
+    <button class="tab" data-v="res">Results &amp; takeaways</button>
+  </div>
+
+  <!-- ============ POLL ============ -->
+  <section class="view on" id="v-poll">
+    <div class="card">
+      <h3>First, who's answering?</h3>
+      <p class="hint">Your name appears next to your dates in the results.</p>
+      <div class="namewrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6f6590" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4.1 3.4-6.2 7.5-6.2s7.5 2.1 7.5 6.2"/>
+        </svg>
+        <input id="who" type="text" placeholder="Your name" autocomplete="name" maxlength="42">
+      </div>
+      <div class="legend">
+        <span class="lg"><i class="sw y"></i> Yes, I can make it</span>
+        <span class="lg"><i class="sw m"></i> Maybe / at a stretch</span>
+        <span class="lg"><i class="sw n"></i> Can't do this one</span>
+      </div>
+    </div>
+
+    <div id="months"></div>
+
+    <div class="dock">
+      <div class="tally">
+        <div class="t1"><span id="cy">0</span> yes · <span id="cm">0</span> maybe</div>
+        <div class="t2">out of 34 possible days</div>
+        <div class="bar"><i id="barf"></i></div>
+      </div>
+      <button class="btn ghost sm" id="clearBtn">Clear</button>
+      <button class="btn" id="doneBtn" disabled>Done — get my answer code</button>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="view" id="v-res">
+    <div class="card">
+      <h3>Paste everyone's answer codes</h3>
+      <p class="hint">One per line. Full links work too — just paste whatever people send back.</p>
+      <textarea id="inbox" spellcheck="false" placeholder="MB1~Ada~10201...&#10;MB1~Kabir~02110...&#10;MB1~Sanya~11002..."></textarea>
+      <div class="mrow" style="justify-content:flex-start;margin-top:14px">
+        <button class="btn" id="crunch">Reveal the best weekends</button>
+        <button class="btn ghost sm" id="demo">Try with sample data</button>
+        <button class="btn ghost sm" id="csv">Download CSV</button>
+      </div>
+    </div>
+    <div id="out">
+      <div class="empty">
+        <div class="big">Nothing gathered yet</div>
+        <p class="hint">Add the codes above and the forum's clearest weekends will surface here.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Magical Bodies · September – December 2026</footer>
+</div>
+
+<div class="scrim" id="scrim">
+  <div class="modal">
+    <svg width="52" height="52" viewBox="0 0 100 100" fill="none" style="margin:0 auto;display:block">
+      <circle cx="50" cy="50" r="40" stroke="url(#g1)" stroke-width="1.6"/>
+      <path d="M32 51l13 13 24-27" stroke="#189e78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2 id="mTitle">Beautifully done</h2>
+    <p id="mSub">Send this code back to Keshav and your dates are locked in.</p>
+    <div class="codebox" id="mCode"></div>
+    <div class="mrow">
+      <button class="btn" id="cpCode">Copy code</button>
+      <button class="btn ghost" id="waBtn">Send on WhatsApp</button>
+      <button class="btn ghost" id="closeM">Close</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= data ================= */
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DAYS=(()=>{const a=[],d=new Date(Date.UTC(2026,8,5)),e=new Date(Date.UTC(2026,11,27));
+  while(d<=e){const w=d.getUTCDay();if(w===0||w===6)a.push(new Date(d.getTime()));d.setUTCDate(d.getUTCDate()+1);}return a;})();
+const N=DAYS.length;                              // 34
+const fmt=d=>`${d.getUTCDate()} ${MONTHS[d.getUTCMonth()].slice(0,3)}`;
+const dow=d=>d.getUTCDay()===6?"Saturday":"Sunday";
+const iso=d=>d.toISOString().slice(0,10);
+let state=new Array(N).fill(0);
+
+/* ================= floating motes ================= */
+(()=>{const c=document.getElementById('stars'),x=c.getContext('2d');let st=[],w,h;
+ function init(){w=c.width=innerWidth;h=c.height=innerHeight;st=[];
+   const n=Math.min(150,Math.round(w*h/11000));
+   for(let i=0;i<n;i++)st.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.6+.5,
+     a:Math.random()*6,s:Math.random()*.009+.002,v:Math.random()*.09+.02});}
+ function loop(){x.clearRect(0,0,w,h);
+   for(const s of st){s.a+=s.s;s.y-=s.v;if(s.y<-4)s.y=h+4;
+     const o=((Math.sin(s.a)+1)/2)*.28+.06;
+     x.beginPath();x.arc(s.x,s.y,s.r,0,6.284);x.fillStyle=`rgba(150,120,200,${o})`;x.fill();}
+   requestAnimationFrame(loop);}
+ init();loop();addEventListener('resize',init);})();
+
+/* ================= build poll ================= */
+const monthsEl=document.getElementById('months');
+(function build(){
+  let cur=-1,mEl=null,grid=null;
+  for(let i=0;i<N;i+=2){
+    const sat=DAYS[i],sun=DAYS[i+1];
+    if(sat.getUTCMonth()!==cur){
+      cur=sat.getUTCMonth();
+      mEl=document.createElement('div');mEl.className='month';
+      mEl.innerHTML=`<div class="mhead"><h2>${MONTHS[cur]}</h2><span class="ln"></span><span class="cnt">2026</span></div>`;
+      grid=document.createElement('div');grid.className='wgrid';mEl.appendChild(grid);monthsEl.appendChild(mEl);
+    }
+    const wk=document.createElement('div');wk.className='wk';wk.dataset.pair=i;
+    wk.innerHTML=`<div class="wklab">Weekend of ${fmt(sat)}</div><div class="days"></div>`;
+    const dEl=wk.querySelector('.days');
+    [sat,sun].forEach((d,k)=>{
+      const idx=i+k;
+      const b=document.createElement('button');b.type='button';b.className='day';b.dataset.i=idx;b.dataset.s=0;
+      b.innerHTML=`<div class="dow">${dow(d).slice(0,3)}</div><div class="num">${d.getUTCDate()}</div><div class="st"></div>`;
+      b.addEventListener('click',()=>{state[idx]=(state[idx]+1)%3;paint(idx);tally();});
+      dEl.appendChild(b);
+    });
+    grid.appendChild(wk);
+  }
+})();
+function paint(i){
+  const b=document.querySelector(`.day[data-i="${i}"]`);
+  b.dataset.s=state[i];
+  b.querySelector('.st').textContent=state[i]===1?'Yes':state[i]===2?'Maybe':'';
+  const p=Math.floor(i/2)*2, wk=document.querySelector(`.wk[data-pair="${p}"]`);
+  wk.classList.toggle('picked',state[p]>0||state[p+1]>0);
+}
+function tally(){
+  const y=state.filter(v=>v===1).length,m=state.filter(v=>v===2).length;
+  cy.textContent=y;cm.textContent=m;
+  barf.style.width=((y+m)/N*100)+'%';
+  doneBtn.disabled=!(who.value.trim()&&(y+m)>0);
+}
+who.addEventListener('input',tally);
+clearBtn.onclick=()=>{state=new Array(N).fill(0);for(let i=0;i<N;i++)paint(i);tally();toast('Cleared');};
+
+/* ================= tabs ================= */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.getElementById('v-'+t.dataset.v).classList.add('on');
+  scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ================= encode / decode ================= */
+const clean=s=>s.replace(/[~|\n\r]/g,' ').trim().slice(0,42);
+const mkCode=()=>`MB1~${clean(who.value)}~${state.join('')}`;
+function parse(line){
+  const raw=line.trim();if(!raw)return null;
+  const m=raw.match(/MB1~([^~]+)~([0-2]{2,})/);if(!m)return null;
+  let s=m[2].slice(0,N).split('').map(Number);
+  while(s.length<N)s.push(0);
+  return{name:m[1].trim()||'Anonymous',s};
+}
+
+/* ================= submit ================= */
+doneBtn.onclick=()=>{
+  mCode.textContent=mkCode();
+  mTitle.textContent=`Thank you, ${clean(who.value).split(' ')[0]}`;
+  scrim.classList.add('on');
+};
+closeM.onclick=()=>scrim.classList.remove('on');
+scrim.onclick=e=>{if(e.target===scrim)scrim.classList.remove('on')};
+cpCode.onclick=()=>copy(mCode.textContent,'Code copied — send it to Keshav');
+waBtn.onclick=()=>{
+  const days=state.map((v,i)=>v?`${fmt(DAYS[i])} (${dow(DAYS[i]).slice(0,3)})${v===2?' – maybe':''}`:null).filter(Boolean);
+  const msg=`Magical Bodies availability — ${clean(who.value)}\n\n${days.join('\n')}\n\nCode: ${mCode.textContent}`;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+};
+function copy(t,msg){
+  const done=()=>toast(msg);
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fallback);
+  else fallback();
+  function fallback(){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');done();}catch(e){toast('Select and copy manually');}ta.remove();}
+}
+let tt;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('on');
+  clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2400);}
+
+/* restore from link */
+(function(){const h=decodeURIComponent(location.hash.slice(1));const p=parse(h);
+  if(p){who.value=p.name;state=p.s;for(let i=0;i<N;i++)paint(i);tally();}})();
+
+/* ================= results ================= */
+const PAL=['#7a52d8','#e0568f','#1fa79a','#b98b3e','#3f9e5c','#e0793a','#3f76d8','#a95ad8'];
+let LAST=null;
+crunch.onclick=()=>render(inbox.value.split('\n').map(parse).filter(Boolean));
+demo.onclick=()=>{
+  const names=['Ada','Kabir','Sanya','Meera','Tenzin','Rhea','Arjun','Nikhil'];
+  const seedy=n=>{let x=0;for(const c of n)x=(x*31+c.charCodeAt(0))%9973;
+    return Array.from({length:N},()=>{x=(x*1103515245+12345)%2147483647;const r=x%10;
+      return r<4?1:r<6?2:0;}).join('');};
+  inbox.value=names.map(n=>`MB1~${n}~${seedy(n)}`).join('\n');
+  render(inbox.value.split('\n').map(parse).filter(Boolean));
+};
+csv.onclick=()=>{
+  const rows=LAST&&LAST.length?LAST:inbox.value.split('\n').map(parse).filter(Boolean);
+  if(!rows.length)return toast('No responses to export yet');
+  const head=['Date','Day',...rows.map(r=>r.name),'Yes','Maybe'].join(',');
+  const body=DAYS.map((d,i)=>{
+    const y=rows.filter(r=>r.s[i]===1).length,m=rows.filter(r=>r.s[i]===2).length;
+    return [iso(d),dow(d),...rows.map(r=>['no','yes','maybe'][r.s[i]]),y,m].join(',');
+  }).join('\n');
+  const url=URL.createObjectURL(new Blob([head+'\n'+body],{type:'text/csv'}));
+  const a=document.createElement('a');a.href=url;a.download='magical-bodies-poll.csv';a.click();
+  URL.revokeObjectURL(url);toast('CSV downloaded');
+};
+
+function render(rows){
+  LAST=rows;
+  const out=document.getElementById('out');
+  if(!rows.length){out.innerHTML=`<div class="empty"><div class="big">No codes found</div>
+    <p class="hint">Each line should look like <code>MB1~Name~01201…</code></p></div>`;return;}
+
+  const score=DAYS.map((d,i)=>{
+    const yes=rows.filter(r=>r.s[i]===1),may=rows.filter(r=>r.s[i]===2);
+    return{i,d,yes,may,pts:yes.length+may.length*0.5};
+  });
+  const ranked=[...score].sort((a,b)=>b.pts-a.pts||b.yes.length-a.yes.length||a.i-b.i);
+  const top=ranked.slice(0,3);
+  const bestIdx=new Set(top.map(t=>t.i));
+  const total=rows.length;
+
+  let html=`<div class="sechead"><h2>The three strongest dates</h2><span class="ln"></span></div><div class="podium">`;
+  top.forEach((t,k)=>{
+    const miss=rows.filter(r=>r.s[t.i]===0).map(r=>r.name);
+    html+=`<div class="pod ${k===0?'win':''}">
+      <div class="rank">${['Best fit','Runner-up','Third choice'][k]}</div>
+      <div class="dt">${t.d.getUTCDate()} ${MONTHS[t.d.getUTCMonth()]}</div>
+      <div class="dow">${dow(t.d)}</div>
+      <div class="score">${t.yes.length} of ${total} yes${t.may.length?` · ${t.may.length} maybe`:''}</div>
+      <div class="who">${miss.length?`Misses <b>${miss.join(', ')}</b>`:'Everyone can make it ✦'}</div>
+    </div>`;
+  });
+  html+=`</div>`;
+
+  html+=`<div class="sechead"><h2>Everyone, every weekend</h2><span class="ln"></span></div>
+    <div class="card"><div class="tscroll"><table><thead><tr><th style="text-align:left">Date</th>
+    ${rows.map(r=>`<th>${r.name.split(' ')[0]}</th>`).join('')}<th>Score</th></tr></thead><tbody>`;
+  score.forEach(s=>{
+    html+=`<tr class="${bestIdx.has(s.i)?'best':''}"><td class="dcell">${fmt(s.d)}<small>${dow(s.d)}</small></td>`;
+    rows.forEach(r=>{const v=r.s[s.i];
+      html+=`<td><span class="pip ${['n','y','m'][v]}">${['·','✓','~'][v]}</span></td>`;});
+    html+=`<td class="cscore">${s.pts%1?s.pts.toFixed(1):s.pts}</td></tr>`;
+  });
+  html+=`</tbody></table></div></div>`;
+
+  html+=`<div class="sechead"><h2>Takeaways, person by person</h2><span class="ln"></span></div><div class="people">`;
+  rows.forEach((r,k)=>{
+    const yes=r.s.filter(v=>v===1).length,may=r.s.filter(v=>v===2).length;
+    const open=yes+may;
+    const byM={};DAYS.forEach((d,i)=>{const m=d.getUTCMonth();byM[m]=(byM[m]||0)+(r.s[i]===1?1:r.s[i]===2?.5:0);});
+    const bestM=Object.entries(byM).sort((a,b)=>b[1]-a[1])[0];
+    const worstM=Object.entries(byM).sort((a,b)=>a[1]-b[1])[0];
+    let sat=0,sun=0;DAYS.forEach((d,i)=>{if(r.s[i]===1){d.getUTCDay()===6?sat++:sun++;}});
+    const firstI=r.s.findIndex(v=>v===1);
+    const soleBlock=score.filter(s=>r.s[s.i]===0&&s.yes.length===total-1).map(s=>fmt(s.d));
+    const t=[];
+    t.push({c:open>N*0.5?'good':open>N*0.25?'':'warn',
+      h:`<b>${yes} yes</b>${may?` and ${may} maybe`:''} — open on <b>${Math.round(open/N*100)}%</b> of weekend days.`});
+    t.push({c:'',h:`Most available in <b>${MONTHS[bestM[0]]}</b>${worstM[1]===0?`, nothing at all in <b>${MONTHS[worstM[0]]}</b>`:''}.`});
+    t.push({c:'',h:sat===sun?`Equally happy on Saturdays and Sundays.`:
+      sat>sun?`Leans <b>Saturday</b> (${sat} vs ${sun}).`:`Leans <b>Sunday</b> (${sun} vs ${sat}).`});
+    const onTop=top.filter(x=>r.s[x.i]===1).length, mTop=top.filter(x=>r.s[x.i]===2).length;
+    t.push({c:onTop?'good':mTop?'warn':'bad',
+      h:onTop?`Works for <b>${onTop} of the 3</b> shortlisted dates.`:
+        mTop?`Only a <b>maybe</b> on the shortlist — worth a call.`:
+        `<b>Free on none of the top 3</b> — the blocker to solve.`});
+    if(firstI>=0)t.push({c:'',h:`Earliest they can meet: <b>${fmt(DAYS[firstI])}</b>.`});
+    if(soleBlock.length)t.push({c:'bad',h:`The only no on <b>${soleBlock.slice(0,3).join(', ')}</b>${soleBlock.length>3?` +${soleBlock.length-3} more`:''}.`});
+    const col=PAL[k%PAL.length];
+    html+=`<div class="pcard"><div class="nm">
+      <div class="av" style="background:linear-gradient(135deg,${col},${PAL[(k+3)%PAL.length]})">${r.name[0].toUpperCase()}</div>
+      <div><strong>${r.name}</strong><span>${yes} yes · ${may} maybe · ${N-open} no</span></div></div>
+      ${t.map(x=>`<div class="tk ${x.c}">${x.h}</div>`).join('')}</div>`;
+  });
+  html+=`</div>`;
+
+  const w=top[0];
+  const missing=rows.filter(r=>r.s[w.i]===0).map(r=>r.name);
+  const full=ranked.filter(s=>s.yes.length===total);
+  html+=`<div class="sechead"><h2>What Keshav should do</h2><span class="ln"></span></div>
+    <div class="card"><div class="tk good"><b>${total} of 8</b> responses counted${total<8?` — still waiting on ${8-total}.`:` — everyone is in.`}</div>
+    ${full.length?`<div class="tk good">Full house on <b>${full.slice(0,4).map(s=>fmt(s.d)).join(', ')}</b>${full.length>4?` and ${full.length-4} more`:''} — pick any of these and nobody misses out.</div>`
+      :`<div class="tk warn">No date works for all ${total}. The closest is <b>${fmt(w.d)}</b>, missing ${missing.join(' and ')}.</div>`}
+    <div class="tk">Lock <b>${fmt(w.d)} (${dow(w.d)})</b> as the primary and hold <b>${fmt(top[1].d)}</b> as the fallback.</div>
+    <div class="tk warn">Weakest stretch: <b>${(()=>{const m={};score.forEach(s=>{const k=s.d.getUTCMonth();m[k]=(m[k]||0)+s.pts;});
+      const lo=Object.entries(m).sort((a,b)=>a[1]-b[1])[0];return MONTHS[lo[0]];})()}</b> — avoid scheduling there.</div>
+    </div>`;
+
+  out.innerHTML=html;
+  out.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
