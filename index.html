@@ -328,26 +328,23 @@ footer{text-align:center;color:#a79fbc;font-size:11.5px;letter-spacing:.16em;tex
         <div class="bar"><i id="barf"></i></div>
       </div>
       <button class="btn ghost sm" id="clearBtn">Clear</button>
-      <button class="btn" id="doneBtn" disabled>Done — get my answer code</button>
+      <button class="btn" id="doneBtn" disabled>Submit my availability</button>
     </div>
   </section>
 
   <!-- ============ RESULTS ============ -->
   <section class="view" id="v-res">
     <div class="card">
-      <h3>Paste everyone's answer codes</h3>
-      <p class="hint">One per line. Full links work too — just paste whatever people send back.</p>
-      <textarea id="inbox" spellcheck="false" placeholder="MB1~Ada~10201...&#10;MB1~Kabir~02110...&#10;MB1~Sanya~11002..."></textarea>
+      <h3>Everyone's answers, as they come in</h3>
+      <p class="hint" id="liveNote">Updating live — no need to refresh.</p>
       <div class="mrow" style="justify-content:flex-start;margin-top:14px">
-        <button class="btn" id="crunch">Reveal the best weekends</button>
-        <button class="btn ghost sm" id="demo">Try with sample data</button>
         <button class="btn ghost sm" id="csv">Download CSV</button>
       </div>
     </div>
     <div id="out">
       <div class="empty">
-        <div class="big">Nothing gathered yet</div>
-        <p class="hint">Add the codes above and the forum's clearest weekends will surface here.</p>
+        <div class="big">Gathering…</div>
+        <p class="hint">The clearest weekends will surface here as people answer.</p>
       </div>
     </div>
   </section>
@@ -355,25 +352,9 @@ footer{text-align:center;color:#a79fbc;font-size:11.5px;letter-spacing:.16em;tex
   <footer>Magical Bodies · September – December 2026</footer>
 </div>
 
-<div class="scrim" id="scrim">
-  <div class="modal">
-    <svg width="52" height="52" viewBox="0 0 100 100" fill="none" style="margin:0 auto;display:block">
-      <circle cx="50" cy="50" r="40" stroke="url(#g1)" stroke-width="1.6"/>
-      <path d="M32 51l13 13 24-27" stroke="#189e78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <h2 id="mTitle">Beautifully done</h2>
-    <p id="mSub">Send this code back to Keshav and your dates are locked in.</p>
-    <div class="codebox" id="mCode"></div>
-    <div class="mrow">
-      <button class="btn" id="cpCode">Copy code</button>
-      <button class="btn ghost" id="waBtn">Send on WhatsApp</button>
-      <button class="btn ghost" id="closeM">Close</button>
-    </div>
-  </div>
-</div>
 <div class="toast" id="toast"></div>
 
-<script>
+<script type="module">
 /* ================= data ================= */
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAYS=(()=>{const a=[],d=new Date(Date.UTC(2026,8,5)),e=new Date(Date.UTC(2026,11,27));
@@ -439,66 +420,44 @@ who.addEventListener('input',tally);
 clearBtn.onclick=()=>{state=new Array(N).fill(0);for(let i=0;i<N;i++)paint(i);tally();toast('Cleared');};
 
 /* ================= tabs ================= */
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
-  document.getElementById('v-'+t.dataset.v).classList.add('on');
+function showView(v){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   scrollTo({top:0,behavior:'smooth'});
-});
-
-/* ================= encode / decode ================= */
-const clean=s=>s.replace(/[~|\n\r]/g,' ').trim().slice(0,42);
-const mkCode=()=>`MB1~${clean(who.value)}~${state.join('')}`;
-function parse(line){
-  const raw=line.trim();if(!raw)return null;
-  const m=raw.match(/MB1~([^~]+)~([0-2]{2,})/);if(!m)return null;
-  let s=m[2].slice(0,N).split('').map(Number);
-  while(s.length<N)s.push(0);
-  return{name:m[1].trim()||'Anonymous',s};
 }
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showView(t.dataset.v));
+
+const clean=s=>s.replace(/[~|\n\r]/g,' ').trim().slice(0,42);
+let tt;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('on');
+  clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2800);}
 
 /* ================= submit ================= */
-doneBtn.onclick=()=>{
-  mCode.textContent=mkCode();
-  mTitle.textContent=`Thank you, ${clean(who.value).split(' ')[0]}`;
-  scrim.classList.add('on');
-};
-closeM.onclick=()=>scrim.classList.remove('on');
-scrim.onclick=e=>{if(e.target===scrim)scrim.classList.remove('on')};
-cpCode.onclick=()=>copy(mCode.textContent,'Code copied — send it to Keshav');
-waBtn.onclick=()=>{
-  const days=state.map((v,i)=>v?`${fmt(DAYS[i])} (${dow(DAYS[i]).slice(0,3)})${v===2?' – maybe':''}`:null).filter(Boolean);
-  const msg=`Magical Bodies availability — ${clean(who.value)}\n\n${days.join('\n')}\n\nCode: ${mCode.textContent}`;
-  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
-};
-function copy(t,msg){
-  const done=()=>toast(msg);
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fallback);
-  else fallback();
-  function fallback(){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);
-    ta.select();try{document.execCommand('copy');done();}catch(e){toast('Select and copy manually');}ta.remove();}
-}
-let tt;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('on');
-  clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2400);}
+/* One document per person, keyed by their normalised name, so a re-submit
+   replaces that person's row instead of adding a duplicate. Separate people
+   write separate documents, so simultaneous submits can't clobber each other. */
+const keyFor=n=>n.toLowerCase().replace(/\s+/g,' ').trim().replace(/[^a-z0-9 ]/g,'').slice(0,42)||'anon';
 
-/* restore from link */
-(function(){const h=decodeURIComponent(location.hash.slice(1));const p=parse(h);
-  if(p){who.value=p.name;state=p.s;for(let i=0;i<N;i++)paint(i);tally();}})();
+doneBtn.onclick=async()=>{
+  const name=clean(who.value);
+  if(!name)return toast('Please add your name first');
+  const label=doneBtn.textContent;
+  doneBtn.disabled=true;doneBtn.textContent='Sending…';
+  try{
+    await saveResponse(keyFor(name),{name,days:state.join(''),ts:Date.now()});
+    showView('res');
+    toast(`Thank you, ${name.split(' ')[0]} — your dates are in`);
+  }catch(e){
+    console.error(e);
+    doneBtn.disabled=false;doneBtn.textContent=label;
+    toast('Could not save — check your connection and try again');
+  }
+};
 
 /* ================= results ================= */
 const PAL=['#7a52d8','#e0568f','#1fa79a','#b98b3e','#3f9e5c','#e0793a','#3f76d8','#a95ad8'];
 let LAST=null;
-crunch.onclick=()=>render(inbox.value.split('\n').map(parse).filter(Boolean));
-demo.onclick=()=>{
-  const names=['Ada','Kabir','Sanya','Meera','Tenzin','Rhea','Arjun','Nikhil'];
-  const seedy=n=>{let x=0;for(const c of n)x=(x*31+c.charCodeAt(0))%9973;
-    return Array.from({length:N},()=>{x=(x*1103515245+12345)%2147483647;const r=x%10;
-      return r<4?1:r<6?2:0;}).join('');};
-  inbox.value=names.map(n=>`MB1~${n}~${seedy(n)}`).join('\n');
-  render(inbox.value.split('\n').map(parse).filter(Boolean));
-};
 csv.onclick=()=>{
-  const rows=LAST&&LAST.length?LAST:inbox.value.split('\n').map(parse).filter(Boolean);
+  const rows=LAST||[];
   if(!rows.length)return toast('No responses to export yet');
   const head=['Date','Day',...rows.map(r=>r.name),'Yes','Maybe'].join(',');
   const body=DAYS.map((d,i)=>{
@@ -513,8 +472,8 @@ csv.onclick=()=>{
 function render(rows){
   LAST=rows;
   const out=document.getElementById('out');
-  if(!rows.length){out.innerHTML=`<div class="empty"><div class="big">No codes found</div>
-    <p class="hint">Each line should look like <code>MB1~Name~01201…</code></p></div>`;return;}
+  if(!rows.length){out.innerHTML=`<div class="empty"><div class="big">No answers yet</div>
+    <p class="hint">Be the first — mark your weekends and hit submit.</p></div>`;return;}
 
   const score=DAYS.map((d,i)=>{
     const yes=rows.filter(r=>r.s[i]===1),may=rows.filter(r=>r.s[i]===2);
@@ -584,7 +543,7 @@ function render(rows){
   const missing=rows.filter(r=>r.s[w.i]===0).map(r=>r.name);
   const full=ranked.filter(s=>s.yes.length===total);
   html+=`<div class="sechead"><h2>What Keshav should do</h2><span class="ln"></span></div>
-    <div class="card"><div class="tk good"><b>${total} of 8</b> responses counted${total<8?` — still waiting on ${8-total}.`:` — everyone is in.`}</div>
+    <div class="card"><div class="tk good"><b>${total}</b> ${total===1?'response':'responses'} counted so far.</div>
     ${full.length?`<div class="tk good">Full house on <b>${full.slice(0,4).map(s=>fmt(s.d)).join(', ')}</b>${full.length>4?` and ${full.length-4} more`:''} — pick any of these and nobody misses out.</div>`
       :`<div class="tk warn">No date works for all ${total}. The closest is <b>${fmt(w.d)}</b>, missing ${missing.join(' and ')}.</div>`}
     <div class="tk">Lock <b>${fmt(w.d)} (${dow(w.d)})</b> as the primary and hold <b>${fmt(top[1].d)}</b> as the fallback.</div>
@@ -593,8 +552,42 @@ function render(rows){
     </div>`;
 
   out.innerHTML=html;
-  out.scrollIntoView({behavior:'smooth',block:'start'});
 }
+
+/* ================= live data ================= */
+/* Firestore keeps this in sync: every open browser re-renders whenever anyone
+   submits, so parallel answers show up without a refresh. */
+import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import{getFirestore,collection,doc,setDoc,onSnapshot}
+  from'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const db=getFirestore(initializeApp({
+  apiKey:"AIzaSyC4NKwLlrYJp82-RkWy6IbmRYAWqnq0R1g",
+  authDomain:"magical-bodies-poll.firebaseapp.com",
+  projectId:"magical-bodies-poll",
+  storageBucket:"magical-bodies-poll.firebasestorage.app",
+  messagingSenderId:"891432700821",
+  appId:"1:891432700821:web:e9769aa3b2ad8a1409449c"
+}));
+const RESPONSES=collection(db,'responses');
+
+async function saveResponse(id,data){await setDoc(doc(RESPONSES,id),data);}
+
+onSnapshot(RESPONSES,snap=>{
+  const rows=snap.docs.map(d=>d.data())
+    .filter(v=>typeof v.days==='string'&&v.days.length===N)
+    .sort((a,b)=>(a.ts||0)-(b.ts||0))
+    .map(v=>({name:v.name||'Anonymous',s:v.days.split('').map(Number)}));
+  render(rows);
+  liveNote.textContent=rows.length
+    ? `${rows.length} ${rows.length===1?'person has':'people have'} answered · updating live, no need to refresh`
+    : 'Updating live — no need to refresh.';
+},err=>{
+  console.error(err);
+  document.getElementById('out').innerHTML=
+    `<div class="empty"><div class="big">Couldn't load results</div>
+     <p class="hint">Check your connection and refresh.</p></div>`;
+});
 </script>
 </body>
 </html>
